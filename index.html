@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro & To-Do</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="img/background-room-video.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <!-- Main App Container -->
+    <main class="app-container">
+
+        <!-- Header -->
+        <header class="top-header" id="main-header">
+            <div class="logo-area">
+                <img src="img/icon-play.png" alt="Play" class="play-icon-img">
+                <h1>POMODORO</h1>
+                <img src="img/icon-music-note.png" alt="Music" class="clef-icon">
+            </div>
+
+            <div class="weather-icon">
+                <img src="img/weather-cloud-rain.png" alt="Weather" class="weather-img">
+            </div>
+        </header>
+
+        <!-- Pomodoro Screen -->
+        <section id="pomodoro-screen" class="screen active">
+            <div class="timer-card blur-box">
+                <div class="timer-content">
+                    <div class="time-display" id="time">0:00</div>
+                    <div class="timer-controls-side">
+                        <button id="play-btn" class="icon-btn">
+                            <img src="img/icon-play.png" alt="Play" id="play-img">
+                        </button>
+                        <button id="reset-btn" class="icon-btn">
+                            <img src="img/icon-reset.png" alt="Reset">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- To-Do List Screen -->
+        <section id="todo-screen" class="screen hidden">
+            <div class="todo-layout">
+                <div class="todo-header-pill">
+                    <h2>To-Do List</h2>
+                </div>
+
+                <div class="todo-controls-row">
+                    <input type="text" id="todo-input" placeholder="">
+                    <button id="add-btn">
+                        <img src="img/icon-add-task.png" alt="Add">
+                    </button>
+
+                    <div class="custom-dropdown" id="filter-dropdown">
+                        <div class="dropdown-selected">
+                            <span id="selected-filter">ALL</span>
+                            <!-- Using play icon rotated as arrow since no arrow asset provided -->
+                            <img src="img/icon-play.png" alt="View" class="dropdown-arrow-img">
+                        </div>
+                        <ul class="dropdown-options">
+                            <li data-value="all" class="selected">ALL</li>
+                            <li data-value="completed">Completed</li>
+                            <li data-value="incomplete">Incomplete</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <ul id="todo-list" class="todo-list">
+                    <!-- Tasks will be injected here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer / Navigation -->
+        <div class="bottom-nav">
+            <!-- BUTTON 1: BACK (Visible on Pomodoro View) -->
+            <!-- Navigates to To-Do List view -->
+            <button id="nav-to-todo" class="text-btn">BACK</button>
+
+            <!-- BUTTON 2: POMODORO LOGO (Visible on To-Do View) -->
+            <button id="nav-to-pomodoro" class="nav-brand-btn hidden">
+                <span class="play-circle-small">
+                    <img src="img/icon-play.png" alt="Play">
+                </span>
+                <span class="brand-text">POMODORO</span>
+                <img src="img/icon-music-note.png" alt="Music" class="brand-clef">
+            </button>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
